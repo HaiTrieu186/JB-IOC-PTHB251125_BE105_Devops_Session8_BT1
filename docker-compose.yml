@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  github-runner:
+    image: myoung34/github-runner:latest
+    container_name: quickbite-runner
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "/tmp/runner/work:/tmp/runner/work"
+    user: root
